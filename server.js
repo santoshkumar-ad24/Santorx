@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
@@ -171,15 +170,6 @@ app.use((req, res, next) => {
         return adHelmet(req, res, next);
     }
     if (req.path === '/ads/banner320') {
-        return adHelmet(req, res, next);
-    }
-    if (req.path === '/ads/banner250') {
-        return adHelmet(req, res, next);
-    }
-    if (req.path === '/ads/banner160') {
-        return adHelmet(req, res, next);
-    }
-    if (req.path === '/ads/nativeBanner') {
         return adHelmet(req, res, next);
     }
 
