@@ -124,6 +124,12 @@
        <changefreq>daily</changefreq>
        <priority>0.8000</priority>
   </url>
+  <url>
+       <loc>https://rsantosh.com.np/blog/ai-agents-are-getting-hands-what-gpt-6-astra-means-for-the-future-of-work</loc>
+       <lastmod>2026-09-20T14:29:41+00:00</lastmod>
+       <changefreq>daily</changefreq>
+       <priority>0.8000</priority>
+  </url>
 
   
 </urlset>
