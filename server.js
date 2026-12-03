@@ -132,7 +132,8 @@ const normalHelmet = helmet({
                 "https://protrafficinspector.com",
                 "https://nap5k.com",
                 "https://my.rtmark.net",
-                "https://jhnwr.com"
+                "https://jhnwr.com",
+                "https://ldrws.com"
             ],
 
             childSrc: [
