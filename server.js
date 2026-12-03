@@ -86,7 +86,8 @@ const normalHelmet = helmet({
                 "https://nap5k.com",
                 "https://n6wxm.com",
                 "https://my.rtmark.net",
-                "https://jhnwr.com"
+                "https://jhnwr.com",
+                "https://ldrws.com"
             ],
 
             styleSrc: [
