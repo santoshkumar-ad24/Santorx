@@ -11,25 +11,37 @@ const cloudinary = require('../config/cloud_key');
 
 
 
-router.post("/upload-image", upload.single("image"), authMiddleware,async (req, res, next) => {
+router.post("/upload-image", authMiddleware, upload.single("image"), async (req, res, next) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({ success: false, message: "No image file was provided." });
+        }
 
+        const cloudUpload = await new Promise((resolve, reject) => {
+            const stream = cloudinary.uploader.upload_stream({
+                folder: "BlogImage",
+                public_id: path.parse(req.file.originalname).name,
+                transformation: [
+                    { width: 800, height: 600, format: "webp", quality: "auto" }
+                ],
+                resource_type: "image",
+                secure: true,
+                timeout: 120000
+            }, (error, result) => {
+                if (error) return reject(error);
+                resolve(result);
+            });
 
-        const cloudUpload = await cloudinary.uploader.upload(
-        `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`, {
-        asset_folder: "BlogImage",
-        public_id: path.parse(req.file.originalname).name,
-        transformation: [
-            { width: 800, height: 600, format: "webp",quality: "auto" }
-        ],
-        resource_type: "image",
-        secure: true,
+            stream.end(req.file.buffer);
+        });
+
+        return res.json({ success: true, url: cloudUpload.secure_url });
+    } catch (error) {
+        console.error("Cloudinary image upload failed:", error);
+        error.statusCode = 502;
+        error.message = `Image upload failed: ${error.message || "Cloudinary is unavailable"}`;
+        return next(error);
     }
-    );
-    const imageUrl = cloudUpload.secure_url;
-
-
-    res.json({ url: imageUrl });
-
 });
 
 router.post("/admin/details/uploader-img",upload.single("profile"), authMiddleware,async (req,res, next)=>{
