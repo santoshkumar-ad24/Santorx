@@ -80,6 +80,7 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none; 
     border-radius: 10px;
+    position: relative;
 }
 
 /* Hide scrollbar for a cleaner look */
@@ -89,8 +90,20 @@
 
 .top-ads-wrapper .ad-scroll iframe {
     display: block;
-    border-radius: 10px; 
-    background: #f8fafc; /* Subtle placeholder background in case ad takes time to load */
+    border-radius: 10px;
+    background: transparent;
+}
+
+.top-ads-wrapper .ad-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    z-index: 1;
+    object-fit: fill;
 }
 
 /* Remove the top margin from the home section to seamlessly flow from the ad banner */

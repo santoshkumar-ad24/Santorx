@@ -7,6 +7,7 @@ const userFeedbackDB = require("../models/userFeedback");
 const slugify = require("slugify");
 const submitIndexNow = require("../utils/indexnow");
 const UserDB = require("../models/User");
+const { updateSitemap } = require("../utils/sitemap");
 
 const authMiddleware = require('../middleware/adminChecker');
 const { validateString, sanitizeInput } = require('../middleware/inputValidator');
@@ -98,6 +99,9 @@ router.post("/postBlog", authMiddleware, async (req, res, next) => {
         ).catch(err => {
             console.error("IndexNow failed:", err.message);
         });
+        await updateSitemap(blogDB).catch(err => {
+            console.error("Sitemap update failed:", err.message);
+        });
         res.redirect('/admin/dashboard/create-blog');
     } catch (error) {
         next(error);
@@ -149,11 +153,14 @@ router.post("/dashboard/edit/:id", authMiddleware, async (req, res, next) => {
             adminId: admin._id
         };
 
-        const blog = await blogDB.findOneAndUpdate({ _id: id }, sanitizedData);
+        const blog = await blogDB.findOneAndUpdate({ _id: id }, sanitizedData, { new: true });
         await submitIndexNow(
             `https://rsantosh.com.np/blog/${blog.slug}`
         ).catch(err => {
             console.error("IndexNow failed:", err.message);
+        });
+        await updateSitemap(blogDB).catch(err => {
+            console.error("Sitemap update failed:", err.message);
         });
         res.redirect('/admin/dashboard');
     } catch (error) {
@@ -172,6 +179,9 @@ router.post("/dashboard/delete/:id", authMiddleware, async (req, res, next) => {
             `https://rsantosh.com.np/blog/${result.slug}`
         ).catch(err => {
             console.error("IndexNow failed:", err.message);
+        });
+        await updateSitemap(blogDB).catch(err => {
+            console.error("Sitemap update failed:", err.message);
         });
         res.redirect('/admin/dashboard');
     } catch (error) {

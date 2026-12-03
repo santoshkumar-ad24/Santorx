@@ -4,21 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=728, initial-scale=1.0">
     <title>Advertisement</title>
-
     <style>
-        html,
-        body {
-            margin: 0;
-            padding: 0;
-            width: 728px;
-            height: 90px;
-            overflow: hidden;
-            background: transparent;
-        }
+        html, body { margin: 0; padding: 0; width: 728px; height: 90px; overflow: hidden; background: transparent; }
+        #ad-placeholder { display: block; width: 728px; height: 90px; object-fit: contain; }
     </style>
 </head>
-
 <body>
+    <img id="ad-placeholder" src="/image/saniova-banner.png" width="728" height="90" alt="Advertisement">
 
     <script>
         atOptions = {
@@ -28,9 +20,40 @@
             'width': 728,
             'params': {}
         };
+
+        const placeholder = document.getElementById('ad-placeholder');
+
+        const adObserver = new MutationObserver(() => {
+            const adContent = Array.from(document.body.children).some((element) =>
+                element !== placeholder && element.tagName !== 'SCRIPT'
+            );
+            if (adContent) {
+                placeholder.style.display = 'none';
+                adObserver.disconnect();
+            }
+        });
+        adObserver.observe(document.body, { childList: true, subtree: true });
+
+        let attempts = 0;
+        function loadBannerAd() {
+            if (attempts >= 3) return;
+            attempts++;
+
+            const existing = document.querySelector('script[data-saniova-banner]');
+            if (existing) existing.remove();
+
+            const script = document.createElement('script');
+            script.dataset.saniovaBanner = 'true';
+            script.src = 'https://www.highperformanceformat.com/212f011987645364c8a322b872b5998d/invoke.js';
+            script.onerror = function () {
+                window.setTimeout(loadBannerAd, 3000);
+            };
+            document.body.appendChild(script);
+        }
+
+        window.addEventListener('load', function () {
+            window.setTimeout(loadBannerAd, 1200);
+        }, { once: true });
     </script>
-
-    <script src="https://www.highperformanceformat.com/212f011987645364c8a322b872b5998d/invoke.js"></script>
-
 </body>
 </html>

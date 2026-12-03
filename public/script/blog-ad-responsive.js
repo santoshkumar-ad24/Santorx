@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!sideAdIframes.length) return;
 
     sideAdIframes.forEach((iframe) => {
-        iframe.dataset.originalSrc = iframe.src;
+        iframe.dataset.originalSrc = iframe.dataset.adSrc || iframe.src;
         iframe.dataset.originalWidth = iframe.width;
         iframe.dataset.originalHeight = iframe.height;
     });
@@ -13,14 +13,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const useMobileBanner = width < 771;
 
         sideAdIframes.forEach((iframe) => {
-            if (useMobileBanner) {
-                iframe.src = '/ads/banner320';
-                iframe.width = 320;
-                iframe.height = 50;
-            } else {
-                iframe.src = iframe.dataset.originalSrc || iframe.src;
-                iframe.width = iframe.dataset.originalWidth || iframe.width;
-                iframe.height = iframe.dataset.originalHeight || iframe.height;
+            const nextSrc = useMobileBanner ? '/ads/banner320' : (iframe.dataset.originalSrc || '/ads/banner728');
+            iframe.dataset.adSrc = nextSrc;
+            iframe.width = useMobileBanner ? 320 : (iframe.dataset.originalWidth || 728);
+            iframe.height = useMobileBanner ? 50 : (iframe.dataset.originalHeight || 90);
+
+            if (iframe.dataset.loaded === 'true' && iframe.src !== nextSrc) {
+                iframe.src = nextSrc;
             }
         });
     }

@@ -31,7 +31,7 @@
     })(window, document, "clarity", "script", "w0boasx8gf");
 </script>
 
-<script>(function(s){s.dataset.zone='12410781',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <%- include('./partials/monetagAds/in-page-push.ejs') %>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -79,8 +79,10 @@
         <div class="ad-container">
             <span class="ad-badge">Advertisement</span>
             <div class="ad-scroll" id="ad-xy765-1">
+                <img class="ad-placeholder" src="/image/saniova-banner.png" width="728" height="90" alt="Advertisement">
                 <iframe
-                    src="/ads/banner728"
+                    data-ad-src="/ads/banner728"
+                    loading="lazy"
                     width="728"
                     height="90"
                     frameborder="0"
@@ -89,8 +91,10 @@
                 </iframe>
             </div>
             <div class="ad-scroll" id="ad-xy765-2">
+                <img class="ad-placeholder" src="/image/saniova-banner.png" width="468" height="60" alt="Advertisement">
                 <iframe
-                    src="/ads/banner468"
+                    data-ad-src="/ads/banner468"
+                    loading="lazy"
                     width="468"
                     height="60"
                     frameborder="0"
@@ -99,8 +103,10 @@
                 </iframe>
             </div>
             <div class="ad-scroll" id="ad-xy765-3">
+                <img class="ad-placeholder" src="/image/saniova-banner.png" width="320" height="50" alt="Advertisement">
                 <iframe
-                    src="/ads/banner320"
+                    data-ad-src="/ads/banner320"
+                    loading="lazy"
                     width="320"
                     height="50"
                     frameborder="0"
@@ -356,6 +362,7 @@
     <script src="/script/script.js"></script>
     <script src="/script/blogdescriptional.js"></script>
     <script src="/script/blog-filter.js"></script>
+    <script src="/script/ad-loader.js"></script>
 
     <script src="/script/authPopup.js"></script>
 

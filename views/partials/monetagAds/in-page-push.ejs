@@ -1,0 +1,42 @@
+<script>
+(function (s) { 
+    s.dataset.zone = '12410781', 
+    s.src = 'https://nap5k.com/tag.min.js' 
+    })(
+        [document.documentElement, 
+        document.body].filter(Boolean).pop().appendChild(
+            document.createElement('script')
+            ))
+</script>
+
+<script>
+(function () {
+    function adjustPushPosition() {
+        document.querySelectorAll('iframe').forEach(iframe => {
+            if (
+                iframe.style.position === 'fixed' &&
+                iframe.style.zIndex === '2147483647'
+            ) {
+                iframe.style.setProperty(
+                    'top',
+                    window.innerWidth <= 768 ? '85px' : '105px',
+                    'important'
+                );
+
+                iframe.style.setProperty('right', window.innerWidth <= 768 ? '0' : '5px', 'important');
+            }
+        });
+    }
+
+    adjustPushPosition();
+
+    const observer = new MutationObserver(adjustPushPosition);
+
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
+
+    window.addEventListener('resize', adjustPushPosition);
+})();
+</script>

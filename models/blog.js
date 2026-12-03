@@ -124,4 +124,27 @@ const blogSchema = new mongoose.Schema({
 
 });
 
+blogSchema.post('save', function () {
+  const { updateSitemap } = require('../utils/sitemap');
+  updateSitemap(this.constructor).catch((error) => {
+    console.error('Sitemap update after blog save failed:', error.message);
+  });
+});
+
+blogSchema.post('findOneAndUpdate', function (updatedBlog) {
+  if (!updatedBlog) return;
+  const { updateSitemap } = require('../utils/sitemap');
+  updateSitemap(updatedBlog.constructor).catch((error) => {
+    console.error('Sitemap update after blog update failed:', error.message);
+  });
+});
+
+blogSchema.post('findOneAndDelete', function (deletedBlog) {
+  if (!deletedBlog) return;
+  const { updateSitemap } = require('../utils/sitemap');
+  updateSitemap(deletedBlog.constructor).catch((error) => {
+    console.error('Sitemap update after blog deletion failed:', error.message);
+  });
+});
+
 module.exports = mongoose.model("Blog", blogSchema);

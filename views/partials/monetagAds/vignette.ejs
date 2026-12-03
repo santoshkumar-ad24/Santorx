@@ -1,0 +1,24 @@
+
+<script>
+(function () {
+    const DELAY = 90 * 1000; // 1 minute 30 seconds
+
+    function loadVignette() {
+        const script = document.createElement('script');
+
+        script.dataset.zone = '12410759';
+        script.src = 'https://n6wxm.com/vignette.min.js';
+        script.async = true;
+
+        document.body.appendChild(script);
+    }
+
+    if (document.readyState === 'complete') {
+        setTimeout(loadVignette, DELAY);
+    } else {
+        window.addEventListener('load', function () {
+            setTimeout(loadVignette, DELAY);
+        }, { once: true });
+    }
+})();
+</script>

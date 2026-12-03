@@ -108,6 +108,10 @@ document.addEventListener('DOMContentLoaded', function () {
             closeModal();
         }
     });
+
+    if (authModal) {
+        window.setTimeout(openModal, 75000);
+    }
 });
 
 document.addEventListener('DOMContentLoaded', () => {

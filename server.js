@@ -9,6 +9,8 @@ const app = express();
 const passport = require("passport");
 const jwt = require("jsonwebtoken");
 const User = require("./models/User");
+const Blog = require("./models/blog");
+const { updateSitemap } = require("./utils/sitemap");
 
 require("./config/passport");
 
@@ -41,7 +43,7 @@ app.use(async (req, res, next) => {
     next();
 });
 // Connect to Database
-connectDB();
+const dbReady = connectDB();
 
 // Routes
 const blogWebRouter = require('./routes/blogWeb.routes');
@@ -133,7 +135,8 @@ const normalHelmet = helmet({
                 "https://nap5k.com",
                 "https://my.rtmark.net",
                 "https://jhnwr.com",
-                "https://ldrws.com"
+                "https://ldrws.com",
+                "https://aichouphaugn.com"
             ],
 
             childSrc: [
@@ -250,6 +253,12 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 // ============ SERVER START ============
+dbReady.then(async () => {
+    await updateSitemap(Blog).catch((err) => {
+        console.error('Initial sitemap update failed:', err.message);
+    });
+}).catch(() => {});
+
 const server = app.listen(PORT, () => {
     console.log(`
 ╔════════════════════════════════════════╗
