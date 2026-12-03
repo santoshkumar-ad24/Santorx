@@ -124,7 +124,10 @@ const normalHelmet = helmet({
                 "https://googleads.g.doubleclick.net",
                 "https://ep1.adtrafficquality.google",
                 "https://csi.gstatic.com",
-                "https://protrafficinspector.com"
+                "https://protrafficinspector.com",
+                "https://nap5k.com",
+                "https://my.rtmark.net",
+                "https://jhnwr.com"
             ],
 
             childSrc: [
