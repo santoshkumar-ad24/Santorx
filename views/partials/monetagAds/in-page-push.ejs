@@ -1,42 +1,207 @@
-<script>
-(function (s) { 
-    s.dataset.zone = '12410781', 
-    s.src = 'https://nap5k.com/tag.min.js' 
-    })(
-        [document.documentElement, 
-        document.body].filter(Boolean).pop().appendChild(
-            document.createElement('script')
-            ))
-</script>
 
 <script>
 (function () {
-    function adjustPushPosition() {
-        document.querySelectorAll('iframe').forEach(iframe => {
-            if (
-                iframe.style.position === 'fixed' &&
-                iframe.style.zIndex === '2147483647'
-            ) {
-                iframe.style.setProperty(
-                    'top',
-                    window.innerWidth <= 768 ? '85px' : '105px',
-                    'important'
-                );
+    "use strict";
 
-                iframe.style.setProperty('right', window.innerWidth <= 768 ? '0' : '5px', 'important');
-            }
-        });
+    // ==========================================
+    // Saniova In-Page Push Frequency Controller
+    // ==========================================
+
+    const CONFIG = {
+        maxAds: 4,
+        minInterval: 60 * 1000,
+        desktopTop: "105px",
+        mobileTop: "85px",
+        desktopRight: "5px",
+        mobileRight: "0px",
+        maxZIndex: "2147483647"
+    };
+
+    const KEYS = {
+        count: "saniova_push_count",
+        last: "saniova_push_last"
+    };
+
+    let activeIframe = null;
+
+    const processed = new WeakSet();
+    const blocked = new WeakSet();
+
+    function getCount() {
+        return Number(sessionStorage.getItem(KEYS.count) || 0);
     }
 
-    adjustPushPosition();
+    function getLastTime() {
+        return Number(sessionStorage.getItem(KEYS.last) || 0);
+    }
 
-    const observer = new MutationObserver(adjustPushPosition);
+    function isVisible(iframe) {
+        const style = getComputedStyle(iframe);
+
+        return (
+            style.display !== "none" &&
+            style.visibility !== "hidden" &&
+            Number(style.opacity) > 0
+        );
+    }
+
+    function isAdIframe(iframe) {
+        const style = iframe.style;
+
+        return (
+            style.position === "fixed" &&
+            style.zIndex === CONFIG.maxZIndex
+        );
+    }
+
+    function releaseActive() {
+        if (
+            activeIframe &&
+            (
+                !activeIframe.isConnected ||
+                !isVisible(activeIframe)
+            )
+        ) {
+            activeIframe = null;
+        }
+    }
+
+    function hideAd(iframe) {
+        blocked.add(iframe);
+
+        iframe.style.setProperty(
+            "display",
+            "none",
+            "important"
+        );
+
+        iframe.style.setProperty(
+            "visibility",
+            "hidden",
+            "important"
+        );
+    }
+
+    function adjustPosition(iframe) {
+        const mobile = window.innerWidth <= 768;
+
+        iframe.style.setProperty(
+            "top",
+            mobile ? CONFIG.mobileTop : CONFIG.desktopTop,
+            "important"
+        );
+
+        iframe.style.setProperty(
+            "right",
+            mobile ? CONFIG.mobileRight : CONFIG.desktopRight,
+            "important"
+        );
+    }
+
+    function processIframe(iframe) {
+
+        if (
+            processed.has(iframe) ||
+            blocked.has(iframe) ||
+            !isAdIframe(iframe) ||
+            !isVisible(iframe)
+        ) {
+            return;
+        }
+
+        releaseActive();
+
+        const count = getCount();
+        const last = getLastTime();
+        const now = Date.now();
+
+        // Maximum four impressions per session
+        if (count >= CONFIG.maxAds) {
+            hideAd(iframe);
+            return;
+        }
+
+        // Never show multiple ads simultaneously
+        if (activeIframe && activeIframe !== iframe) {
+            hideAd(iframe);
+            return;
+        }
+
+        // Minimum 60 seconds between impressions
+        if (last && now - last < CONFIG.minInterval) {
+            hideAd(iframe);
+            return;
+        }
+
+        // Accept this advertisement
+        processed.add(iframe);
+        activeIframe = iframe;
+
+        // Record impression
+        sessionStorage.setItem(
+            KEYS.count,
+            String(count + 1)
+        );
+
+        sessionStorage.setItem(
+            KEYS.last,
+            String(now)
+        );
+
+        adjustPosition(iframe);
+
+        console.log(
+            `[Saniova Ads] Impression ${count + 1}/${CONFIG.maxAds}`
+        );
+    }
+
+    function scanIframes() {
+        releaseActive();
+
+        document.querySelectorAll("iframe").forEach(
+            processIframe
+        );
+    }
+
+    // ==========================================
+    // Monitor injected advertisements
+    // ==========================================
+
+    const observer = new MutationObserver(() => {
+        scanIframes();
+    });
 
     observer.observe(document.documentElement, {
         childList: true,
-        subtree: true
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style", "class"]
     });
 
-    window.addEventListener('resize', adjustPushPosition);
+    // Check existing iframes
+    scanIframes();
+
+    // Adjust accepted ad position on resize
+    window.addEventListener("resize", () => {
+        releaseActive();
+
+        if (activeIframe) {
+            adjustPosition(activeIframe);
+        }
+    });
+
+    // ==========================================
+    // Load original ad network script
+    // ==========================================
+
+    const adScript = document.createElement("script");
+
+    adScript.dataset.zone = "12410781";
+    adScript.src = "https://nap5k.com/tag.min.js";
+    adScript.async = true;
+
+    (document.body || document.documentElement)
+        .appendChild(adScript);
+
 })();
 </script>
