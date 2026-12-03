@@ -82,6 +82,10 @@ const normalHelmet = helmet({
                 "https://www.highperformanceformat.com",
                 "https://nap5k.com",
                 "https://my.rtmark.net",
+                "https://jhnwr.com",
+                "https://nap5k.com",
+                "https://n6wxm.com",
+                "https://my.rtmark.net",
                 "https://jhnwr.com"
             ],
 
