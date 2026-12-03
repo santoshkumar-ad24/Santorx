@@ -79,7 +79,8 @@ const normalHelmet = helmet({
                 "https://k.clarity.ms",
                 "https://*.clarity.ms",
                 "https://ep2.adtrafficquality.google",
-                "https://www.highperformanceformat.com"
+                "https://www.highperformanceformat.com",
+                "https://nap5k.com"
             ],
 
             styleSrc: [
